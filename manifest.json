@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Pi Network Post Hider",
+  "version": "1.3.0",
+  "description": "Tự động ẩn bài viết Facebook nhắc tới Pi Network. / Auto-hide Facebook posts mentioning Pi Network.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.messenger.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pi Network Hider",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

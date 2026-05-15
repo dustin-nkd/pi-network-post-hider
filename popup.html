@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Pi Network Hider</title>
+<style>
+  :root {
+    --bg: #0c0c0c;
+    --surface: #161616;
+    --line: #262626;
+    --text: #f4f4f4;
+    --muted: #8a8a8a;
+    --accent: #d4ff3a;
+    --accent-ink: #0c0c0c;
+    --danger: #ff5a4e;
+    --pi: #fbcb31;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    width: 340px;
+  }
+
+  .wrap { padding: 18px 18px 16px; }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+    gap: 8px;
+  }
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand b { color: var(--accent); font-weight: 700; }
+  .head-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ver { font-size: 10px; color: var(--muted); }
+
+  /* Language switcher */
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 2px 5px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: color .15s ease, border-color .15s ease;
+    width: auto;
+    flex: initial;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .lang-sep { color: var(--line); font-size: 10px; }
+
+  .h1 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    margin: 0 0 12px;
+  }
+  .h1 em {
+    font-style: italic;
+    color: var(--pi);
+    position: relative;
+  }
+
+  .row-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .row-toggle .lab {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .row-toggle .lab.on { color: var(--accent); }
+
+  .switch { position: relative; width: 40px; height: 22px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: #2a2a2a;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: background .18s ease;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 14px; width: 14px;
+    left: 3px; top: 3px;
+    background: #777;
+    border-radius: 50%;
+    transition: transform .2s ease, background .2s ease;
+  }
+  input:checked + .slider { background: var(--accent); border-color: var(--accent); }
+  input:checked + .slider::before { transform: translateX(18px); background: var(--accent-ink); }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+  .stat-num {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 44px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .stat-num .x {
+    color: var(--danger);
+    font-style: italic;
+  }
+  .stat-label {
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 4px 2px 6px;
+  }
+  .section-label a {
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 10px;
+  }
+  .section-label a:hover { text-decoration: underline; }
+
+  textarea {
+    width: 100%;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.55;
+    resize: vertical;
+    min-height: 110px;
+    max-height: 220px;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .actions button {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .actions button:hover { border-color: var(--accent); color: var(--accent); }
+  .actions button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+  .actions button.primary:hover { background: #b8e02d; color: var(--accent-ink); }
+  .actions button.saved { background: #2a2a2a; border-color: #2a2a2a; color: var(--muted); }
+
+  .foot {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .foot kbd {
+    font-family: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 9px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="brand"><b>///</b> NO&nbsp;PI&nbsp;ZONE</div>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="vi" type="button">VI</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+      <div class="ver">v1.3</div>
+    </div>
+  </div>
+
+  <h1 class="h1" id="tagline"></h1>
+
+  <div class="row-toggle">
+    <span class="lab" id="statusLab"></span>
+    <label class="switch">
+      <input type="checkbox" id="toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="stat">
+    <div class="stat-num"><span class="x">×</span> <span id="count">0</span></div>
+    <div class="stat-label" data-i18n="hiddenLabel"></div>
+  </div>
+
+  <div class="section-label">
+    <span data-i18n="keywordsLabel"></span>
+    <a id="resetKw" data-i18n="resetDefault"></a>
+  </div>
+  <textarea id="keywords" spellcheck="false" data-i18n-placeholder="keywordsPlaceholder"></textarea>
+
+  <div class="actions">
+    <button id="save" class="primary" data-i18n="save"></button>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
